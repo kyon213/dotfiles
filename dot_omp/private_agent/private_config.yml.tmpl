@@ -4,23 +4,23 @@ composer:
 theme:
   light: light-catppuccin
   dark: dark-catppuccin
-setupVersion: 2
+setupVersion: 3
 modelRoles:
-  {{- if eq .environment "armc" }}
+{{- if eq .environment "armc" }}
   default: arm-base/deepseek-v4.1-flash:high
   review: arm-base/deepseek-v4.1-flash:max
   tiny: arm-base/deepseek-v4.1-flash:low
   smol: arm-base/deepseek-v4.1-flash:high
   plan: arm-base/deepseek-v4.1-flash:max
   vision: arm-base/deepseek-v4.1-flash:high
-  {{ else }}
+{{- else }}
   default: deepseek/deepseek-flash:high
   review: deepseek/deepseek-flash:max
   tiny: deepseek/deepseek-flash:low
   smol: deepseek/deepseek-flash:high
   plan: deepseek/deepseek-flash:max
   vision: deepseek/deepseek-flash:high
-  {{- end}}
+{{- end }}
 memory:
   backend: mnemopi
 mnemopi:
