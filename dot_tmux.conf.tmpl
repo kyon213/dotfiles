@@ -56,6 +56,10 @@ set -s set-clipboard external
 bind -T copy-mode-vi y send -X copy-pipe
 bind -T copy-mode-vi MouseDragEnd1Pane send -X copy-pipe
 bind -T copy-mode-vi DoubleClick1Pane select-pane \; send -X select-word \; run-shell -d 0.3 \; send -X copy-pipe
+# Half-page scrolling on bare d/u: tmux only binds C-d/C-u (halfpage-down/up)
+# and leaves both letters free in copy-mode-vi, so nothing is shadowed.
+bind -T copy-mode-vi d send -X halfpage-down
+bind -T copy-mode-vi u send -X halfpage-up
 set -g history-limit 50000
 
 bind-key v capture-pane -S - -b "temp-buffer" \; \
